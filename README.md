@@ -56,7 +56,20 @@ Leave batch and image overrides at None to keep vLLM defaults. HIDE_REASONING re
 
 ## Manage the session
 
-Step 13 displays usage for the main key. Counters reset on restart. Set STOP to True and run only step 14 to shut down.
+Run these commands in a separate code cell in the same Colab runtime.
+
+| Action | Command |
+| --- | --- |
+| Check vLLM and FastAPI health | `qwen_status()` |
+| Inspect GPU memory | `!nvidia-smi` |
+| Refresh usage counters | Run step 13 |
+| Stop the model, gateway and ngrok tunnel | `stop_gateway_v2()` |
+
+Alternatively, set `STOP = True` in step 14 and run only that cell. Restore `False` before **Run all**.
+
+**Restart** by running steps 8–12 in order in the same runtime. Update your client URL. Usage counters reset. In a fresh runtime, start at step 1.
+
+Stopping services leaves the Colab runtime running. When done with the GPU, save any files you need, then disconnect and delete the runtime.
 
 ## Troubleshooting
 

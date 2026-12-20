@@ -56,7 +56,20 @@ Toplu token ve görsel sınırlarını None bırakırsanız vLLM varsayılanlar�
 
 ## Oturumu yönetme
 
-13. adım ana anahtarın kullanımını gösterir. Yeniden başlatmada sayaçlar sıfırlanır. Kapatmak için STOP değerini True yapıp yalnızca 14. adımı çalıştırın.
+Aşağıdaki komutları aynı Colab oturumunda ayrı bir kod hücresinde çalıştırın.
+
+| İşlem | Komut |
+| --- | --- |
+| vLLM ve FastAPI durumunu kontrol et | `qwen_status()` |
+| GPU belleğini kontrol et | `!nvidia-smi` |
+| Kullanım sayaçlarını yenile | 13. adımı çalıştırın |
+| Modeli, ağ geçidini ve ngrok tünelini durdur | `stop_gateway_v2()` |
+
+Alternatif olarak 14. adımda `STOP = True` yapıp yalnızca o hücreyi çalıştırın. **Tümünü çalıştır** öncesinde tekrar `False` yapın.
+
+**Yeniden başlatma** için aynı oturumda 8–12. adımları sırayla çalıştırın. İstemcideki adresi güncelleyin. Sayaçlar sıfırlanır. Yeni bir Colab oturumunda ilk adımdan başlayın.
+
+Servisleri durdurmak Colab oturumunu sonlandırmaz. GPU ile işiniz bittiyse çalışma zamanının bağlantısını kesip silin. Önce saklamak istediğiniz dosyaları indirin.
 
 ## Sorun giderme
 
