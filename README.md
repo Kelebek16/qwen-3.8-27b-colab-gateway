@@ -18,6 +18,8 @@ Serve Qwen3.8-27B on Google Colab with an OpenAI-compatible API for chat, stream
 2. Grant access to Colab Secrets `VLLM_API_KEY` (32+ random printable ASCII characters without spaces) and `NGROK_TOKEN`. Optional secrets are `HF_TOKEN` and `EXTRA_API_KEYS_JSON`, a JSON object mapping usernames to distinct keys. The name `default` is reserved.
 3. Choose **Run all** with STOP disabled. Local checks precede HTTPS access. Step 12 prints the base URL ending in /v1. Keep the runtime connected.
 
+Step 4 uses `virtualenv` for Python 3.13 compatibility. If pip is missing, it tries `ensurepip` and falls back to `get-pip.py` from bootstrap.pypa.io.
+
 ## Send a streaming request
 
 Install `openai` and `python-dotenv` locally. Copy .env.example to .env, then enter the URL and your client key. Keep the ngrok token in Colab.
