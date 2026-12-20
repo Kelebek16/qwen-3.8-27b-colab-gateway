@@ -16,7 +16,7 @@ Qwen3.8-27B modelini Google Colab’da çalıştırın. OpenAI uyumlu API üzeri
 
 1. Yukarıdaki **Open in Colab** düğmesini kullanın veya [notebook’u inceleyin](./Qwen3_8_27B.ipynb). Yaklaşık 80 GB veya üzeri GPU belleğine sahip ayrı bir oturum kullanın. Sunucu 8000 ve 8001 portlarını kullanır.
 2. Colab Secrets üzerinden `VLLM_API_KEY` (boşluksuz, en az 32 rastgele yazdırılabilir ASCII karakteri) ve `NGROK_TOKEN` erişimini açın. İsteğe bağlı olarak `HF_TOKEN` ve kullanıcı adlarını benzersiz anahtarlara eşleyen `EXTRA_API_KEYS_JSON` nesnesini ekleyin. `default` adı ayrılmıştır.
-3. STOP kapalıyken **Tümünü çalıştır** seçeneğini kullanın. Yerel testlerden sonra HTTPS tüneli açılır. 12. adımda /v1 ile biten adresi kopyalayın. Oturumu açık tutun.
+3. Sunucuyu açık tutmak için 1–13. adımları çalıştırın. 14. adım varsayılan olarak sunucuyu kapatır (`STOP = True`). **Tümünü çalıştır** ile sunucunun açık kalması için önce 14. adımda `STOP = False` yapın. Yerel testlerden sonra HTTPS tüneli açılır. 12. adımda /v1 ile biten adresi kopyalayın. Oturumu açık tutun.
 
 4. adım Python 3.13 uyumluluğu için `virtualenv` kullanır. pip eksikse önce `ensurepip` denenir. Başarısız olursa bootstrap.pypa.io üzerinden `get-pip.py` indirilip çalıştırılır.
 
@@ -63,7 +63,7 @@ Aşağıdaki komutları aynı Colab oturumunda ayrı bir kod hücresinde çalı�
 | Kullanım sayaçlarını yenile | 13. adımı çalıştırın |
 | Modeli, ağ geçidini ve ngrok tünelini durdur | `stop_gateway_v2()` |
 
-Alternatif olarak 14. adımda `STOP = True` yapıp yalnızca o hücreyi çalıştırın. **Tümünü çalıştır** öncesinde tekrar `False` yapın.
+Alternatif olarak 14. adımda `STOP = True` yapıp yalnızca o hücreyi çalıştırın. **Tümünü çalıştır** öncesinde `STOP = False` yapın.
 
 **Yeniden başlatma** için aynı oturumda 8–12. adımları sırayla çalıştırın. İstemcideki adresi güncelleyin. Sayaçlar sıfırlanır. Yeni bir Colab oturumunda ilk adımdan başlayın.
 
