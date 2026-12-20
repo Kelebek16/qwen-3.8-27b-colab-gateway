@@ -1,8 +1,8 @@
 **English** · [Türkçe](./README.tr.md)
 
-# Agentic AI · Qwen3.8-27B
+# Qwen3.8-27B · Colab API
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Kelebek16/qwen-3.8-27b-colab-api/blob/main/Qwen3_8_27B.ipynb)
 ![vLLM](https://img.shields.io/badge/vLLM-0.34.0-2563eb)
 ![BF16](https://img.shields.io/badge/BF16-128K-6750cc)
 
@@ -18,7 +18,7 @@ flowchart TD
 
 ## Quick start
 
-1. Upload [the notebook](Qwen3_8_27B.ipynb) via **File → Upload notebook** in Colab. Use a separate runtime with about 80 GB or more VRAM. The notebook uses ports 8000 and 8001.
+1. Use **Open in Colab** above or [inspect the notebook](./Qwen3_8_27B.ipynb). Use a separate runtime with about 80 GB or more VRAM. The notebook uses ports 8000 and 8001.
 2. Grant access to Colab Secrets `VLLM_API_KEY` (32+ random printable ASCII characters without spaces) and `NGROK_TOKEN`. Optional secrets are `HF_TOKEN` and `EXTRA_API_KEYS_JSON`, a JSON object mapping usernames to distinct keys. The name `default` is reserved.
 3. Choose **Run all** with STOP disabled. Local checks precede HTTPS access. Step 12 prints the base URL ending in /v1. Keep the runtime connected.
 

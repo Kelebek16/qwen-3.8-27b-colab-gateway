@@ -1,8 +1,8 @@
 [English](./README.md) · **Türkçe**
 
-# Agentic AI · Qwen3.8-27B
+# Qwen3.8-27B · Colab API
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Kelebek16/qwen-3.8-27b-colab-api/blob/main/Qwen3_8_27B.ipynb)
 ![vLLM](https://img.shields.io/badge/vLLM-0.34.0-2563eb)
 ![BF16](https://img.shields.io/badge/BF16-128K-6750cc)
 
@@ -18,7 +18,7 @@ flowchart TD
 
 ## Hızlı başlangıç
 
-1. [Notebook’u](Qwen3_8_27B.ipynb) Colab’da **Dosya → Not defteri yükle** ile açın. Yaklaşık 80 GB veya üzeri GPU belleğine sahip ayrı bir oturum kullanın. Sunucu 8000 ve 8001 portlarını kullanır.
+1. Yukarıdaki **Open in Colab** düğmesini kullanın veya [notebook’u inceleyin](./Qwen3_8_27B.ipynb). Yaklaşık 80 GB veya üzeri GPU belleğine sahip ayrı bir oturum kullanın. Sunucu 8000 ve 8001 portlarını kullanır.
 2. Colab Secrets üzerinden `VLLM_API_KEY` (boşluksuz, en az 32 rastgele yazdırılabilir ASCII karakteri) ve `NGROK_TOKEN` erişimini açın. İsteğe bağlı olarak `HF_TOKEN` ve kullanıcı adlarını benzersiz anahtarlara eşleyen `EXTRA_API_KEYS_JSON` nesnesini ekleyin. `default` adı ayrılmıştır.
 3. STOP kapalıyken **Tümünü çalıştır** seçeneğini kullanın. Yerel testlerden sonra HTTPS tüneli açılır. 12. adımda /v1 ile biten adresi kopyalayın. Oturumu açık tutun.
 
