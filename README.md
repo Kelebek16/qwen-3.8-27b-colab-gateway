@@ -8,13 +8,9 @@
 
 Serve Qwen3.8-27B on Google Colab with an OpenAI-compatible API for chat, streaming and tool calls. The client executes tools.
 
-```mermaid
-flowchart TD
-    A[Client] -->|HTTPS| B[ngrok]
-    B --> C[FastAPI · 8001]
-    C --> D[vLLM · 8000]
-    D --> E[Qwen3.8-27B · GPU]
-```
+<p align="center">
+  <img src="./docs/flow-en.svg" width="280" alt="Client → HTTPS → ngrok → FastAPI · 8001 → vLLM · 8000 → Qwen3.8-27B · GPU">
+</p>
 
 ## Quick start
 

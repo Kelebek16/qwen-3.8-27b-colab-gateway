@@ -8,13 +8,9 @@
 
 Qwen3.8-27B modelini Google Colab’da çalıştırın. OpenAI uyumlu API üzerinden sohbet edin, akış halinde yanıt alın ve araç çağrıları oluşturun. Araçları istemci çalıştırır.
 
-```mermaid
-flowchart TD
-    A[İstemci] -->|HTTPS| B[ngrok]
-    B --> C[FastAPI · 8001]
-    C --> D[vLLM · 8000]
-    D --> E[Qwen3.8-27B · GPU]
-```
+<p align="center">
+  <img src="./docs/flow-tr.svg" width="280" alt="İstemci → HTTPS → ngrok → FastAPI · 8001 → vLLM · 8000 → Qwen3.8-27B · GPU">
+</p>
 
 ## Hızlı başlangıç
 
