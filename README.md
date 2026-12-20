@@ -3,8 +3,10 @@
 # Qwen 3.8 27B · Agentic AI Gateway
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Kelebek16/qwen-3.8-27b-colab-gateway/blob/main/Qwen3_8_27B.ipynb)
-![vLLM](https://img.shields.io/badge/vLLM-0.34.0-2563eb)
-![BF16](https://img.shields.io/badge/BF16-128K-6750cc)
+![vLLM 0.34.0](https://img.shields.io/badge/vLLM-0.34.0-2563eb)
+![API FastAPI](https://img.shields.io/badge/API-FastAPI-087F8C)
+![Weights BF16](https://img.shields.io/badge/Weights-BF16-6750cc)
+![Context 128K](https://img.shields.io/badge/Context-128K-1E293B)
 
 Serve Qwen3.8-27B on Google Colab with an OpenAI-compatible API for chat, streaming and tool calls. The client executes tools.
 
