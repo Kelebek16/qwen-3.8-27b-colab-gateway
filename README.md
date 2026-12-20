@@ -1,0 +1,63 @@
+**English** · [Türkçe](./README.tr.md)
+
+# Agentic AI · Qwen3.8-27B
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/)
+![vLLM](https://img.shields.io/badge/vLLM-0.34.0-2563eb)
+![BF16](https://img.shields.io/badge/BF16-128K-6750cc)
+
+Serve Qwen3.8-27B on Google Colab with an OpenAI-compatible API for chat, streaming and tool calls. The client executes tools.
+
+```mermaid
+flowchart TD
+    A[Client] -->|HTTPS| B[ngrok]
+    B --> C[FastAPI · 8001]
+    C --> D[vLLM · 8000]
+    D --> E[Qwen3.8-27B · GPU]
+```
+
+## Quick start
+
+1. Upload [the notebook](Qwen3_8_27B.ipynb) via **File → Upload notebook** in Colab. Use a separate runtime with about 80 GB or more VRAM. The notebook uses ports 8000 and 8001.
+2. Grant access to Colab Secrets `VLLM_API_KEY` (32+ random printable ASCII characters without spaces) and `NGROK_TOKEN`. Optional secrets are `HF_TOKEN` and `EXTRA_API_KEYS_JSON`, a JSON object mapping usernames to distinct keys. The name `default` is reserved.
+3. Choose **Run all** with STOP disabled. Local checks precede HTTPS access. Step 12 prints the base URL ending in /v1. Keep the runtime connected.
+
+## Send a streaming request
+
+Install `openai` and `python-dotenv` locally. Copy .env.example to .env, then enter the URL and your client key. Keep the ngrok token in Colab.
+
+```python
+import os
+from dotenv import load_dotenv
+from openai import OpenAI
+
+load_dotenv(".env")
+client = OpenAI(base_url=os.environ["QWEN_BASE_URL"], api_key=os.environ["VLLM_API_KEY"])
+for chunk in client.chat.completions.create(
+    model="qwen3.8-27b", stream=True,
+    messages=[{"role": "user", "content": "Tell me about Ankara."}],
+):
+    if chunk.choices:
+        print(chunk.choices[0].delta.content or "", end="", flush=True)
+```
+
+## Server configuration
+
+| Setting | Default |
+| --- | --- |
+| Context / default output / maximum output | 131,072 / 8,192 / 32,768 tokens |
+| GPU memory target | 90% |
+| Concurrent requests | 4 shared |
+| Chat quota | 120 per minute per key |
+| Request size | 20 MiB |
+| Tools / thinking | qwen3_xml / off |
+
+Leave batch and image overrides at None to keep vLLM defaults. HIDE_REASONING removes structured reasoning fields only. Set RUN_EXTENDED_TESTS to True for additional tool, image, thinking and parallel checks.
+
+## Manage the session
+
+Step 13 displays usage for the main key. Counters reset on restart. Set STOP to True and run only step 14 to shut down.
+
+## Troubleshooting
+
+Use a different runtime if ports are occupied. For startup errors inspect vllm.log and gateway.log under /content/qwen_gateway_v2. A 128K context is a per-request ceiling. Concurrent requests share GPU memory.
