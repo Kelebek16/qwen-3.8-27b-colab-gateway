@@ -1,8 +1,8 @@
 [English](./README.md) · **Türkçe**
 
-# Qwen3.8-27B · Colab API
+# Qwen 3.8 27B · Agentic AI Gateway
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Kelebek16/qwen-3.8-27b-colab-api/blob/main/Qwen3_8_27B.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Kelebek16/qwen-3.8-27b-colab-gateway/blob/main/Qwen3_8_27B.ipynb)
 ![vLLM](https://img.shields.io/badge/vLLM-0.34.0-2563eb)
 ![BF16](https://img.shields.io/badge/BF16-128K-6750cc)
 
